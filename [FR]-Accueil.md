@@ -58,13 +58,14 @@ docker run -e sftpUsername=<SFTP_USERNAME> \
     --rm \
     -v <HOST_PATH>:/output \
     -t \
-    -i nlhomme/docker-minestrator-backuper:latest
+    -i nlhomme/docker-minestrator-backuper:<RELEASE>
 ```
 
 * Remplacer les champs entre <> par leurs valeurs. 
 * En plus des accès au SFTP, il vous faut définir les valeurs des variables:
   * <KILOBIT_SPEED>: `100000` est recommandé
   * <HOST_PATH>: répertoire de votre machine où l'archive .tar.gz sera mise à disposition
+  * <RELEASE>: numéro de release [liste ici](https://github.com/nlhomme/docker-minestrator-backuper/releases)
 
 Exemple:
 ```
@@ -75,7 +76,7 @@ docker run -e sftpUsername=jackbauer \
     --rm \
     -v /home/jackbauer/sauvegardes:/output \
     -t \
-    -i nlhomme/docker-minestrator-backuper:latest
+    -i nlhomme/docker-minestrator-backuper:1.0.0
 ```
 
 ### Construction de l'image du conteneur
